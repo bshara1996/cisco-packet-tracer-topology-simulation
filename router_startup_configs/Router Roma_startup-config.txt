@@ -1,0 +1,86 @@
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ ip address 191.19.0.200 255.255.0.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ bandwidth 300000
+ ip address 211.0.0.2 255.255.255.0
+!
+interface FastEthernet2/0
+ bandwidth 30000
+ ip address 214.0.0.1 255.255.255.0
+!
+interface FastEthernet3/0
+ bandwidth 70000
+ ip address 216.0.0.1 255.255.255.0
+!
+interface FastEthernet4/0
+ bandwidth 15000
+ ip address 215.0.0.1 255.255.255.0
+!
+router eigrp 999
+ network 191.19.0.0
+ network 214.0.0.0
+ network 216.0.0.0
+ network 215.0.0.0
+ network 211.0.0.0
+ auto-summary
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
